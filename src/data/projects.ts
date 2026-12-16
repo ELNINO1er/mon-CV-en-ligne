@@ -44,6 +44,82 @@ const ROLE = {
 
 export const projects: Project[] = [
   {
+    slug: "catalogue-ci",
+    name: "CatalogueCI",
+    kind: "ecommerce",
+    category: l("Projet personnel · Commerce local", "Personal project · Local commerce"),
+    tagline: l("Du choix de l’article à la commande WhatsApp, sans perdre le fil.", "From product selection to WhatsApp, without losing the order."),
+    summary: l(
+      "Un catalogue mobile pour les boutiques qui vendent sur les réseaux sociaux. Le client choisit ses articles et leurs variantes. La commande est enregistrée dans CatalogueCI avant d’ouvrir WhatsApp avec un récapitulatif.",
+      "A mobile catalogue for shops that sell on social networks. The shopper selects products and variants. CatalogueCI saves the order before opening WhatsApp with a summary."
+    ),
+    accent: "#F5A524",
+    mockup: "store",
+    mockupItems: ["Catalogue", "Variantes", "Panier", "Commandes"],
+    status: "live",
+    url: "https://catalogue-ci.mhtechconsulting.com/",
+    problem: l("Les prix, les tailles et la confirmation de commande se retrouvent dans plusieurs messages.", "Prices, sizes and order confirmations get scattered across several messages."),
+    solution: l("Un lien pour présenter les produits, un panier pour préciser le choix, puis une commande enregistrée avant la reprise sur WhatsApp.", "A link displays products, a cart captures the selection, and the order is saved before the conversation moves to WhatsApp."),
+    workflow: {
+      label: l("Du catalogue au suivi", "From discovery to fulfilment"),
+      steps: [l("Ouvrir le catalogue", "Open the catalogue"), l("Choisir une variante", "Choose a variant"), l("Créer la commande", "Create the order"), l("Continuer sur WhatsApp", "Continue on WhatsApp")],
+    },
+    role: [ROLE.product, ROLE.fullstack, l("Déploiement et maintenance", "Deployment and maintenance")],
+    stack: ["React", "Node.js", "Express", "MySQL", "SQLite"],
+    features: [
+      { label: l("Côté client", "Shopper"), items: [l("Catalogue mobile", "Mobile catalogue"), l("Variantes et panier", "Variants and cart"), l("Récapitulatif WhatsApp", "WhatsApp summary")] },
+      { label: l("Côté boutique", "Merchant"), items: [l("Gestion des articles", "Product management"), l("Tableau de bord des commandes", "Order dashboard")] },
+    ],
+    value: l("La boutique peut retrouver la commande même si le client n’envoie pas le message WhatsApp.", "The merchant can find the order even if the shopper does not send the WhatsApp message."),
+  },
+  {
+    slug: "asbine",
+    name: "Asbine",
+    kind: "saas",
+    category: l("Projet personnel · Chat web", "Personal project · Web chat"),
+    tagline: l("Un chat sur le site, avec reprise par l’équipe.", "Website chat with a human handoff."),
+    summary: l("Un chat web configurable par entreprise. Il utilise les réponses validées, transmet les questions qui demandent une personne et garde l’historique dans le même fil.", "A configurable chat for businesses. It uses approved answers, routes questions that require a person, and keeps the history in the same thread."),
+    accent: "#527D6A",
+    mockup: "dashboard",
+    mockupItems: ["Conversations", "Équipe", "Réponses", "Historique"],
+    status: "inDevelopment",
+    note: l("Prototype testé en local. L’envoi réel d’e-mails et le déploiement HTTPS restent à valider pour un pilote client.", "Locally tested prototype. Real email delivery and an HTTPS deployment still need validation before a customer pilot."),
+    problem: l("Quand une question sort des réponses prévues, le visiteur doit souvent se répéter en changeant de canal.", "When a question falls outside prepared answers, visitors often have to repeat themselves in another channel."),
+    solution: l("Le visiteur demande à parler à l’équipe, qui répond dans le même fil avec le contexte sous les yeux.", "Visitors can ask for the team, which replies in the same thread with the context in view."),
+    workflow: { label: l("Une même conversation", "One conversation"), steps: [l("Poser une question", "Ask a question"), l("Transférer à l’équipe", "Hand off to the team"), l("Répondre dans le chat", "Reply in the chat")] },
+    role: [ROLE.product, ROLE.fullstack, l("Tests de parcours", "End-to-end flow testing")],
+    stack: ["React", "TypeScript", "Node.js", "SQLite"],
+    features: [
+      { label: l("Visiteur", "Visitor"), items: [l("Réponses validées", "Approved answers"), l("Reprise par l’équipe", "Human handoff"), l("Lien de reprise privé", "Private conversation link")] },
+      { label: l("Entreprise", "Business"), items: [l("Assistant renommable", "Custom assistant name"), l("Boîte de conversations", "Conversation inbox")] },
+    ],
+    value: l("Conserver le contexte quand une personne prend le relais, sans obliger le visiteur à recommencer.", "Keep the context when a person takes over, without making visitors start again."),
+  },
+  {
+    slug: "festion-resto",
+    name: "Festion Resto",
+    kind: "saas",
+    category: l("Projet personnel RORO DEV · Restauration", "RORO DEV personal project · Restaurants"),
+    tagline: l("Un menu et un parcours de commande pour chaque restaurant.", "A menu and ordering flow for each restaurant."),
+    summary: l("Une plateforme de démonstration avec trois espaces : le client consulte le menu et prépare sa commande, le gérant suit les commandes et met à jour le menu, et le studio RORO DEV configure chaque restaurant.", "A demo platform with three areas: customers browse the menu and prepare orders, managers follow orders and update menus, and RORO DEV configures each restaurant in a studio."),
+    accent: "#E89245",
+    mockup: "restaurant",
+    mockupItems: ["Menu", "Commandes", "Studio"],
+    status: "live",
+    url: "https://mhtechconsultingroro.net/",
+    note: l("Démonstration en ligne sur Hostinger. Le lien ouvre le parcours client, distinct du projet QR Resto.", "Online demo hosted on Hostinger. The link opens the customer flow, separate from the QR Resto project."),
+    problem: l("Un menu numérique seul ne permet pas au gérant de mettre ses produits à jour et de suivre ses commandes au même endroit.", "A digital menu alone does not let managers update their products and track orders in one place."),
+    solution: l("Un parcours public de commande par restaurant et un espace de gestion séparé pour le gérant.", "A public ordering flow for each restaurant, with a separate management area."),
+    workflow: { label: l("Parcours de démonstration", "Demo flow"), steps: [l("Ouvrir le menu", "Open the menu"), l("Choisir ses plats", "Select dishes"), l("Voir sa commande", "Review the order")] },
+    role: [ROLE.product, ROLE.fullstack, l("Déploiement sur Hostinger", "Hostinger deployment")],
+    stack: ["PHP", "MySQL", "JavaScript"],
+    features: [
+      { label: l("Client"), items: [l("Menu et panier", "Menu and cart"), l("Lien ou QR de table", "Link or table QR")] },
+      { label: l("Gérant et studio", "Manager and studio"), items: [l("Suivi des commandes", "Order tracking"), l("Gestion du menu", "Menu management"), l("Configuration des restaurants", "Restaurant configuration")] },
+    ],
+    value: l("Le restaurant peut présenter son menu et organiser ses commandes sans mélanger les espaces client et gestion.", "Restaurants can present menus and manage orders without mixing customer and management areas."),
+  },
+  {
     slug: "qr-resto",
     name: "QR Resto",
     kind: "saas",
@@ -117,9 +193,9 @@ export const projects: Project[] = [
   },
   {
     slug: "koraflow",
-    name: "KoraFlow",
+    name: "Alymero",
     kind: "saas",
-    category: l("SaaS de gestion d'entreprise · CRM", "Business Management SaaS · CRM"),
+    category: l("Projet personnel · CRM et suivi commercial", "Personal project · CRM and sales management"),
     tagline: l("Tout le cycle commercial et opérationnel d'une entreprise, sur une seule plateforme.", "The entire commercial and operational cycle of a company, in one platform."),
     summary: l(
       "Une plateforme multi-tenant qui centralise tout, du premier prospect à la dernière facture : CRM, rendez-vous, devis, contrats, paiements, projets et documents.",
@@ -149,8 +225,9 @@ export const projects: Project[] = [
       "Une plateforme unique couvrant tout le cycle, bâtie sur une architecture multi-tenant pour que plusieurs entreprises l'utilisent avec des données isolées.",
       "A single platform covering the full cycle, built on a multi-tenant architecture so several companies can use it with isolated data."
     ),
+    note: l("Alymero, anciennement KoraFlow, peut s’installer sur mobile comme application web.", "Alymero, formerly KoraFlow, can be installed on mobile as a web app."),
     role: [ROLE.product, ROLE.fullstack, ROLE.multitenant],
-    stack: ["Next.js", "React", "TypeScript", "Node.js", "MySQL"],
+    stack: ["Next.js", "React", "TypeScript", "Prisma", "MySQL"],
     architecture: [
       { title: l("Multi-tenant"), text: l("Plusieurs entreprises partagent la plateforme avec isolation des données.", "Several companies share the platform with isolated data.") },
       { title: l("Rôles & permissions", "Roles & permissions"), text: l("Utilisateurs, rôles, permissions et journal d'audit.", "Users, roles, permissions and audit trail.") },
@@ -400,7 +477,7 @@ export const projects: Project[] = [
     slug: "success",
     name: "SUCCESS",
     kind: "platform",
-    category: l("Plateforme de gestion d'entreprise · ERP", "Enterprise Management Platform · ERP"),
+    category: l("Projet professionnel · OM Consulting Group", "Professional project · OM Consulting Group"),
     tagline: l("Les fonctions stratégiques d'une entreprise, centralisées.", "A company's strategic functions, centralised."),
     summary: l(
       "Plateforme professionnelle qui centralise plusieurs fonctions stratégiques d'une entreprise : finance, comptabilité, ressources humaines, gestion administrative, gestion de projets et autres processus métiers.",
@@ -411,10 +488,13 @@ export const projects: Project[] = [
     status: "active",
     tags: ["professionalProject"],
     note: l(
-      "Projet professionnel : aucune donnée ni capture confidentielle n'est publiée.",
-      "Professional project: no confidential data or screenshots are published."
+      "Projet de mon employeur. Le visuel est illustratif et ne contient aucune donnée interne.",
+      "Employer project. The visual is illustrative and contains no internal data."
     ),
-    role: [ROLE.fullstack, l("Interfaces professionnelles", "Professional interfaces"), l("Architecture d'application", "Application architecture")],
+    problem: l("Des interfaces de gestion doivent évoluer sans perturber les usages des équipes.", "Business management interfaces need to evolve without disrupting everyday use."),
+    solution: l("Au sein d’OM Consulting Group, j’ai fait évoluer les interfaces Angular de SUCCESS et corrigé des anomalies dans les parcours existants.", "At OM Consulting Group, I maintained and extended SUCCESS’s Angular interfaces and fixed issues in existing workflows."),
+    role: [l("Développement Angular chez OM Consulting Group", "Angular development at OM Consulting Group"), l("Évolutions et maintenance applicative", "Feature improvements and application maintenance")],
+    stack: ["Angular", "TypeScript"],
     features: [
       {
         label: l("Domaines", "Domains"),
@@ -429,6 +509,23 @@ export const projects: Project[] = [
       },
     ],
     value: l("Centraliser la gestion d'une entreprise dans une seule plateforme.", "Centralise a company's management in a single platform."),
+  },
+  {
+    slug: "delta",
+    name: "DELTA",
+    kind: "platform",
+    category: l("Projet professionnel · OM Consulting Group", "Professional project · OM Consulting Group"),
+    tagline: l("Évolution et maintenance d’une application de gestion financière.", "Feature development and maintenance for a financial management application."),
+    summary: l("DELTA est une application d’OM Consulting Group. J’y travaille sur les interfaces Angular, les évolutions fonctionnelles et la correction d’anomalies.", "DELTA is an OM Consulting Group application. I work on Angular interfaces, feature improvements and bug fixes."),
+    accent: "#6792C8",
+    mockup: "dashboard",
+    status: "active",
+    tags: ["professionalProject"],
+    note: l("Projet de mon employeur. Le visuel est illustratif et ne contient aucune donnée interne.", "Employer project. The visual is illustrative and contains no internal data."),
+    role: [l("Développement Angular chez OM Consulting Group", "Angular development at OM Consulting Group"), l("Maintenance et correction d’anomalies", "Maintenance and bug fixes")],
+    stack: ["Angular", "TypeScript"],
+    features: [{ label: l("Mes contributions", "My contributions"), items: [l("Évolutions fonctionnelles", "Feature improvements"), l("Maintenance des interfaces", "Interface maintenance"), l("Correction d’anomalies", "Bug fixing")] }],
+    value: l("Faire évoluer les parcours de gestion tout en maintenant les fonctionnalités existantes.", "Improve financial management workflows while maintaining existing features."),
   },
   {
     slug: "work",
@@ -545,14 +642,14 @@ export const projects: Project[] = [
     ),
     accent: "#3DD9F0",
     mockup: "site",
-    mockupItems: ["KoraFlow", "QR Resto", "Noces", "NOVA", "E-commerce", "Gym"],
+    mockupItems: ["Alymero", "QR Resto", "Noces", "NOVA", "E-commerce", "Gym"],
     status: "active",
     url: "https://mhtechconsulting.com",
     role: [ROLE.web, l("Co-fondateur", "Co-founder")],
     architecture: [
       {
         title: l("Hub produits", "Product hub"),
-        text: l("Porte d'entrée vers KoraFlow, QR Resto, Noces, NOVA, E-commerce et Gym Management.", "Gateway to KoraFlow, QR Resto, Noces, NOVA, E-commerce and Gym Management."),
+        text: l("Porte d'entrée vers Alymero, QR Resto, Noces, NOVA, E-commerce et Gym Management.", "Gateway to Alymero, QR Resto, Noces, NOVA, E-commerce and Gym Management."),
       },
       {
         title: l("Services IT", "IT services"),
@@ -579,7 +676,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredSlugs = ["qr-resto", "koraflow", "success", "nova", "noces"];
+export const featuredSlugs = ["catalogue-ci", "success", "koraflow", "festion-resto", "nova", "asbine"];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 

@@ -3,11 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, Globe } from "lucide-react";
 import { getProject, nextProject, projectIndex, projects } from "@/data/projects";
-import { SplitText } from "@/components/ui/SplitText";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ProductMockup } from "@/components/project/ProductMockup";
 import { WorkflowDiagram } from "@/components/project/WorkflowDiagram";
-import { ScaleOnScroll } from "@/components/project/ScaleOnScroll";
 import { StatusBadge } from "@/components/project/StatusBadge";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -64,7 +62,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   return (
     <article style={{ "--accent": p.accent } as React.CSSProperties}>
       {/* Hero projet */}
-      <header className="relative overflow-hidden pb-12 pt-36 md:pt-44">
+      <header className="relative overflow-hidden pb-8 pt-24 md:pt-32">
 
         <div className="container-x relative">
           <Reveal blur={false} y={10}>
@@ -78,14 +76,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               {tr(p.category)}
             </p>
           </Reveal>
-          <SplitText
-            as="h1"
-            inView={false}
-            delay={0.1}
-            text={p.name}
-            className="mt-6 text-[clamp(3.25rem,11vw,10rem)] font-semibold leading-[0.88] tracking-[-0.06em]"
-          />
-          <Reveal delay={0.35}>
+          <h1 className="mt-6 break-words text-[clamp(3rem,10vw,8rem)] font-semibold leading-none tracking-[-0.06em]">{p.name}</h1>
+          <div>
             <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted md:text-2xl">{tr(p.tagline)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <StatusBadge project={p} />
@@ -98,7 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 </MagneticButton>
               )}
             </div>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.5}>
             <dl className="mt-14 flex flex-wrap gap-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -123,15 +115,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         </div>
       </header>
 
-      {/* Mockup */}
-      <div className="container-x">
-        <ScaleOnScroll className="mx-auto max-w-5xl py-8">
-          <ProductMockup project={p} />
-        </ScaleOnScroll>
-        <p className="label-mono mt-2 text-center text-dim">{t.concept}</p>
-      </div>
-
-      <div className="container-x mt-20">
+      <div className="container-x mt-10">
         <Block index={idx()} label={t.overview}>
           <Reveal>
             <p className="max-w-3xl text-2xl font-medium leading-snug tracking-[-0.02em] md:text-3xl">{tr(p.summary)}</p>
@@ -145,6 +129,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </Reveal>
           )}
         </Block>
+
+        <figure className="mx-auto mb-12 max-w-4xl py-4">
+          <ProductMockup project={p} />
+          <figcaption className="label-mono mt-3 text-center text-dim">{t.concept}</figcaption>
+        </figure>
 
         {(p.problem || p.solution) && (
           <Block index={idx()} label={p.problem ? t.problemSolution : t.solution}>
