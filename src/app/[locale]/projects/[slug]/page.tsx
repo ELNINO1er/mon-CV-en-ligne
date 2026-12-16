@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, Globe } from "lucide-react";
 import { getProject, nextProject, projectIndex, projects } from "@/data/projects";
+import { SplitText } from "@/components/ui/SplitText";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ProductMockup } from "@/components/project/ProductMockup";
 import { WorkflowDiagram } from "@/components/project/WorkflowDiagram";
