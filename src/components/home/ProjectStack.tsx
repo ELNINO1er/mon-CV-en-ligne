@@ -11,7 +11,7 @@ import { getShots, homePanels, panelShots, shotByFile, type Shot } from "@/data/
 import { Watermark } from "./Watermark";
 import { Reveal } from "@/components/ui/Reveal";
 import { useI18n } from "@/i18n/I18nProvider";
-import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+import { useEnhancedMotion } from "@/lib/use-enhanced-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,7 +72,7 @@ function Panel({ project, index, total }: { project: Project; index: number; tot
   const isDemo = shots.some((s) => s.demo) || project.slug === "asbine";
 
   return (
-    <div className="sp relative mb-6 md:sticky md:mb-[16svh]" style={{ top: `calc(var(--head-h) + 1rem + ${index * 0.7}rem)`, zIndex: index + 1 }}>
+    <div className="sp relative mb-6" style={{ "--panel-top": `calc(var(--head-h) + 0.65rem + ${index * 0.55}rem)`, zIndex: index + 1 } as React.CSSProperties}>
       <article
         className="sp-inner grid overflow-hidden text-ink-fg will-change-transform md:h-[min(74svh,46vw)] md:min-h-[26rem] md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]"
         style={{ background: `color-mix(in srgb, ${project.accent} 20%, #1c1c1a)` }}
@@ -110,7 +110,7 @@ function Panel({ project, index, total }: { project: Project; index: number; tot
             )}
           </div>
         </div>
-        <div className="min-w-0 md:h-full">{hasShot ? <Visual shots={shots} name={project.name} /> : <p className="grid h-full min-h-[10rem] place-items-center p-6 text-center text-xs uppercase tracking-[0.16em] text-ink-fg/50">{c.noShot}</p>}</div>
+        <div className="ed-panel-visual min-w-0 md:h-full">{hasShot ? <Visual shots={shots} name={project.name} /> : <p className="grid h-full min-h-[10rem] place-items-center p-6 text-center text-xs uppercase tracking-[0.16em] text-ink-fg/50">{c.noShot}</p>}</div>
       </article>
     </div>
   );
@@ -119,31 +119,29 @@ function Panel({ project, index, total }: { project: Project; index: number; tot
 /**
  * 08–14 s : panneaux paysage presque pleine largeur qui arrivent successivement et se chevauchent.
  * GSAP/ScrollTrigger est réservé à cette superposition (sticky en CSS + réduction/assombrissement du panneau précédent).
- * Sur mobile et en mouvement réduit : liste verticale naturelle, sans épinglage.
+ * Les mêmes effets s’appliquent sur mobile ; aucun épinglage si le mouvement est réduit.
  */
 export function ProjectStack() {
   const { locale, href } = useI18n();
   const c = copy[locale];
   const root = useRef<HTMLDivElement>(null);
+  const enhanced = useEnhancedMotion();
   const projects = homePanels.map((slug) => getProject(slug)).filter((p): p is Project => !!p);
 
   useEffect(() => {
-    if (shouldReducePortfolioMotion() || !root.current) return;
-    const mm = gsap.matchMedia();
+    if (!enhanced || !root.current) return;
     const ctx = gsap.context(() => {
-      mm.add("(min-width: 768px)", () => {
-        const wraps = gsap.utils.toArray<HTMLElement>(".sp", root.current!);
-        wraps.forEach((wrap, i) => {
-          const next = wraps[i + 1];
-          const inner = wrap.querySelector(".sp-inner");
-          if (!next || !inner) return;
-          gsap.fromTo(inner, { scale: 1, yPercent: 0, filter: "brightness(1)" }, {
-            scale: 0.93,
-            yPercent: -2.2,
-            filter: "brightness(0.72)",
-            ease: "none",
-            scrollTrigger: { trigger: next, start: "top 94%", end: "top 20%", scrub: true },
-          });
+      const wraps = gsap.utils.toArray<HTMLElement>(".sp", root.current!);
+      wraps.forEach((wrap, i) => {
+        const next = wraps[i + 1];
+        const inner = wrap.querySelector(".sp-inner");
+        if (!next || !inner) return;
+        gsap.fromTo(inner, { scale: 1, yPercent: 0, filter: "brightness(1)" }, {
+          scale: 0.93,
+          yPercent: -2.2,
+          filter: "brightness(0.72)",
+          ease: "none",
+          scrollTrigger: { trigger: next, start: "top 94%", end: "top 20%", scrub: true },
         });
       });
     }, root);
@@ -151,10 +149,9 @@ export function ProjectStack() {
     window.addEventListener("load", refresh);
     return () => {
       window.removeEventListener("load", refresh);
-      mm.revert();
       ctx.revert();
     };
-  }, []);
+  }, [enhanced]);
 
   return (
     <section id="projets" aria-label={c.label} className="relative scroll-mt-16 pt-24 md:pt-40">
@@ -172,7 +169,7 @@ export function ProjectStack() {
         </Reveal>
       </div>
 
-      <div ref={root} className="relative mx-auto mt-[clamp(8rem,22vw,17rem)] max-w-[1320px] px-[clamp(1.25rem,4vw,2.5rem)] md:mt-[22svh]">
+      <div ref={root} data-stack-motion={enhanced ? "on" : "off"} className="relative mx-auto mt-[clamp(8rem,22vw,17rem)] max-w-[1320px] px-[clamp(1.25rem,4vw,2.5rem)] md:mt-[22svh]">
         {projects.map((project, i) => (
           <Panel key={project.slug} project={project} index={i} total={projects.length} />
         ))}

@@ -34,8 +34,8 @@ export function HomeHero() {
   const title = locale === "fr" ? ["Développeur", "full stack", "à Abidjan"] : ["Full-stack", "developer", "in Abidjan"];
 
   return (
-    <section ref={ref} aria-label={locale === "fr" ? "Accueil" : "Home"} className="relative md:h-[190svh]">
-      <div className="relative min-h-[100svh] overflow-hidden md:sticky md:top-0 md:h-svh md:min-h-0">
+    <section ref={ref} aria-label={locale === "fr" ? "Accueil" : "Home"} className="relative" data-hero-motion={enhanced ? "on" : "off"}>
+      <div className="ed-hero-scene relative min-h-[100svh] overflow-hidden">
         {/* Filigrane */}
         <div aria-hidden="true" className="anim-wm pointer-events-none absolute inset-x-0 top-[12svh] select-none md:top-[9svh]">
           <motion.div style={enhanced ? { scale: wmScale, x: wmX, y: wmY } : undefined} className="origin-center text-center">
@@ -65,7 +65,7 @@ export function HomeHero() {
         <motion.ul
           style={enhanced ? { opacity: tagsOpacity, y: tagsY } : undefined}
           aria-label={locale === "fr" ? "Ce que je réalise" : "What I build"}
-          className="absolute right-[clamp(1.25rem,4vw,2.5rem)] top-[60svh] hidden text-right font-mono text-[0.68rem] uppercase leading-[1.9] tracking-[0.36em] text-fg md:block"
+          className="ed-hero-tags pointer-events-none absolute right-[clamp(1.25rem,4vw,2.5rem)] top-[48svh] text-right font-mono text-[0.68rem] uppercase leading-[1.9] tracking-[0.36em] text-fg md:top-[60svh]"
         >
           {heroTags.map((tag) => (
             <li key={tag.fr}>#{tr(tag)}</li>
@@ -74,14 +74,14 @@ export function HomeHero() {
 
         {/* Navigation fine + titre */}
         <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-[clamp(1.25rem,4vw,2.5rem)] pb-10 pt-24 md:absolute md:inset-0 md:min-h-0 md:pb-14">
-          <motion.div style={enhanced ? { opacity: titleOpacity, y: titleY } : undefined} className="max-w-[min(92vw,44rem)]">
-            <h1 className="anim-rise font-display text-[clamp(2.9rem,6.6vw,6.4rem)] uppercase leading-[1.06] tracking-[0.005em]">
+          <div className="max-w-[min(92vw,44rem)]">
+            <motion.h1 style={enhanced ? { opacity: titleOpacity, y: titleY } : undefined} className="anim-rise font-display text-[clamp(2.9rem,6.6vw,6.4rem)] uppercase leading-[1.06] tracking-[0.005em]">
               {title.map((line) => (
                 <span key={line} className="block">
                   {line}{" "}
                 </span>
               ))}
-            </h1>
+            </motion.h1>
             <p className="anim-rise-2 mt-5 flex flex-wrap gap-x-8 gap-y-1">
               <Link href={href("/projects")} className="ed-link stone-focus border-b border-fg/40 pb-0.5 hover:border-fg">
                 {t.hero.ctaWork}
@@ -92,7 +92,7 @@ export function HomeHero() {
                 <span aria-hidden="true">→</span>
               </Link>
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -418,3 +418,27 @@ main :is(h1, h2):not(.font-display) {
   letter-spacing: 0.005em;
   line-height: 1.08;
 }
+
+/* Le défilement animé ne dépend pas de la largeur de l’écran. */
+[data-hero-motion="on"] { height: 165svh; }
+[data-hero-motion="on"] > .ed-hero-scene { position: sticky; top: 0; height: 100svh; }
+[data-hero-motion="off"] .ed-hero-tags { display: none; }
+
+[data-stack-motion="on"] .sp { margin-bottom: 12svh; }
+@media (min-height: 700px), (min-width: 768px) {
+  [data-stack-motion="on"] .sp { position: sticky; top: var(--panel-top); }
+}
+@media (min-width: 768px) {
+  [data-hero-motion="on"] { height: 190svh; }
+  [data-stack-motion="on"] .sp { margin-bottom: 16svh; }
+}
+@media (max-width: 767px) {
+  .ed-panel-visual > div { max-height: 42svh; }
+  .ed-panel-visual img { object-position: top; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-portfolio-animations="on"]) [data-hero-motion] { height: auto; }
+  :root:not([data-portfolio-animations="on"]) .ed-hero-scene { position: relative; height: auto; }
+  :root:not([data-portfolio-animations="on"]) .ed-hero-tags { display: none; }
+  :root:not([data-portfolio-animations="on"]) [data-stack-motion] .sp { position: relative; top: auto; margin-bottom: 1.5rem; }
+}
