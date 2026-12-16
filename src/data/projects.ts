@@ -359,7 +359,7 @@ export const projects: Project[] = [
     slug: "nova",
     name: "NOVA",
     kind: "platform",
-    category: l("HealthTech"),
+    category: l("Santé numérique", "HealthTech"),
     tagline: l("Une plateforme de santé numérique avec quatre environnements connectés.", "A digital health platform with four connected environments."),
     summary: l(
       "NOVA centralise le parcours de santé à travers quatre espaces — Patient, Médecin, Pharmacie et Administration — chacun avec ses outils et ses permissions. Le produit existe et est en phase de corrections et d'optimisation.",

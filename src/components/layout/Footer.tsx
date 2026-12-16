@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { navItems, profile } from "@/data/profile";
+import { navItems, profile, socialLinks } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LocalTime } from "./LocalTime";
 import { BackToTop } from "./BackToTop";
@@ -30,10 +30,7 @@ export function Footer() {
     },
     {
       title: t.footer.connect,
-      links: [
-        { label: "LinkedIn", to: profile.linkedin, ext: true },
-        { label: "GitHub", to: profile.github, ext: true },
-      ],
+      links: socialLinks.map(({ label, url }) => ({ label, to: url, ext: true })),
     },
   ];
 

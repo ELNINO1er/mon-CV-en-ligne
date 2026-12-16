@@ -18,6 +18,14 @@ export const profile = {
   ],
 };
 
+// Public profiles used for RORO DEV, not client accounts.
+export const socialLinks = [
+  { label: "LinkedIn", url: profile.linkedin, brand: false },
+  { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61595320642360", brand: true },
+  { label: "TikTok", url: "https://www.tiktok.com/@romaricdion13", brand: true },
+  { label: "GitHub", url: profile.github, brand: false },
+] as const;
+
 export const navItems = [
   { href: "/services", key: "services" },
   { href: "/projects", key: "work" },

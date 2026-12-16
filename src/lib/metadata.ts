@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
 import { dictionaries } from "@/i18n/dictionary";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
-import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/utils";
 
 /** Métadonnées d'une page : titre, description, canonique et hreflang FR/EN */
 export function pageMetadata(locale: Locale, path: string, title?: string, description?: string): Metadata {
   const t = dictionaries[locale].meta;
+  const canonical = siteUrl + localePath(locale, path);
+  const fr = siteUrl + localePath("fr", path);
+  const en = siteUrl + localePath("en", path);
+  const socialTitle = title ? title + " | RORO DEV" : t.title;
+  const image = siteUrl + "/og.jpg";
   return {
     ...(title ? { title } : {}),
     description: description ?? t.description,
     alternates: {
-      canonical: localePath(locale, path),
-      languages: { fr: localePath("fr", path), en: localePath("en", path), "x-default": localePath("fr", path) },
+      canonical,
+      languages: { fr, en, "x-default": fr },
     },
     openGraph: {
       type: "website",
       locale: locale === "fr" ? "fr_FR" : "en_US",
-      title: title ? `${title} — ${profile.name}` : t.title,
+      title: socialTitle,
       description: description ?? t.description,
-      siteName: profile.name,
-      url: localePath(locale, path),
+      siteName: "RORO DEV",
+      url: canonical,
+      images: [{ url: image, width: 1200, height: 630, alt: "Portfolio RORO DEV" }],
     },
+    twitter: { card: "summary_large_image", title: socialTitle, description: description ?? t.description, images: [image] },
   };
 }
 

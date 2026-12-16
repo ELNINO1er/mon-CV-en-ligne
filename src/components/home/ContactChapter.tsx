@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { shotByFile } from "@/data/showcase";
-import { profile } from "@/data/profile";
+import { profile, socialLinks } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useEnhancedMotion } from "@/lib/use-enhanced-motion";
 
@@ -169,6 +169,9 @@ export function ContactChapter({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }
             <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="stone-focus min-h-6 hover:text-ink-fg">
               WhatsApp
             </a>
+            {socialLinks.map(({ label, url }) => (
+              <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="stone-focus min-h-8 hover:text-ink-fg">{label}</a>
+            ))}
           </p>
         </div>
 

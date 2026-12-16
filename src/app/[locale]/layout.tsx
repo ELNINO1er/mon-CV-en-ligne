@@ -37,10 +37,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     metadataBase: new URL(siteUrl),
     icons: { icon: "/brand/rorodev.png", apple: "/brand/rorodev.png" },
-    title: { default: t.title, template: `%s — ${profile.name}` },
-    keywords: ["Full-Stack", "SaaS", "Multi-tenant", "Next.js", "React", "Abidjan", "Côte d'Ivoire", "Romaric Bombade"],
+    title: { default: t.title, template: "%s | RORO DEV" },
     authors: [{ name: profile.name }],
-    twitter: { card: "summary_large_image" },
     ...pageMetadata(locale, "/"),
   };
 }
@@ -63,20 +61,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.title[locale],
-    email: `mailto:${profile.email}`,
-    telephone: profile.phone,
-    nationality: profile.nationality[locale],
-    address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
-    knowsLanguage: ["fr", "en"],
-    sameAs: [profile.linkedin, profile.github],
-    url: siteUrl,
-  };
-
   return (
     <html
       lang={locale}
@@ -91,7 +75,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </noscript>
       </head>
       <body className="grain min-h-screen overflow-x-clip">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"

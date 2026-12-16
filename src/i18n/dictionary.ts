@@ -2,9 +2,9 @@ import type { Locale } from "./config";
 
 const fr = {
   meta: {
-    title: "Romaric BOMBADE — Développeur Full-Stack & SaaS Product Builder",
+    title: "Développeur web à Abidjan | Romaric Bombade, RORO DEV",
     description:
-      "Romaric BOMBADE — Développeur Full-Stack & SaaS Product Builder basé à Abidjan, Côte d'Ivoire. Je conçois et développe des plateformes SaaS, applications métiers et produits e-commerce.",
+      "RORO DEV à Abidjan : création de sites web et boutiques, développement SaaS et applications métiers, maintenance et intégrations. Découvrez les projets de Romaric Bombade.",
     projects: "Projets",
     projectsDesc: "Les réalisations de Romaric BOMBADE : plateformes SaaS, e-commerce, HealthTech, médias et applications métiers.",
     about: "À propos",
@@ -13,10 +13,10 @@ const fr = {
     experienceDesc: "Parcours de Romaric BOMBADE : MH Tech Consulting, OM Consulting Group, GBG et MEV'TIC.",
     skills: "Compétences",
     skillsDesc: "Frontend, backend, bases de données, architecture SaaS, DevOps, IA et no-code.",
-    contact: "Contact",
+    contact: "Contacter Romaric à Abidjan",
     contactDesc: "Contacter Romaric BOMBADE — email, WhatsApp ou téléphone. Basé à Abidjan.",
-    services: "Services",
-    servicesDesc: "Animation de logo, vidéo promotionnelle et site vitrine à Abidjan — offres RoroDev à prix fixe en FCFA, payables sur Chariow.",
+    services: "Création de sites, SaaS et maintenance à Abidjan",
+    servicesDesc: "Sites vitrines, boutiques en ligne, applications métiers, SaaS et maintenance web à Abidjan. Comparez les services RORO DEV à partir de projets réels.",
   },
   nav: { home: "Accueil", services: "Services", work: "Projets", about: "À propos", experience: "Expérience", skills: "Compétences", contact: "Contact" },
   ui: {
@@ -177,9 +177,9 @@ export type Dictionary = typeof fr;
 
 const en: Dictionary = {
   meta: {
-    title: "Romaric BOMBADE — Full-Stack Developer & SaaS Product Builder",
+    title: "Web Developer in Abidjan | Romaric Bombade, RORO DEV",
     description:
-      "Romaric BOMBADE — Full-Stack Developer & SaaS Product Builder based in Abidjan, Côte d'Ivoire. I design and build SaaS platforms, business applications and e-commerce products.",
+      "RORO DEV in Abidjan builds websites, online stores, SaaS and custom business applications. Explore Romaric Bombade’s project work and maintenance services.",
     projects: "Projects",
     projectsDesc: "Work by Romaric BOMBADE: SaaS platforms, e-commerce, HealthTech, media and business applications.",
     about: "About",
@@ -190,8 +190,8 @@ const en: Dictionary = {
     skillsDesc: "Frontend, backend, databases, SaaS architecture, DevOps, AI and no-code.",
     contact: "Contact",
     contactDesc: "Contact Romaric BOMBADE — email, WhatsApp or phone. Based in Abidjan.",
-    services: "Services",
-    servicesDesc: "Logo animation, promotional video and showcase website in Abidjan — fixed-price RoroDev offers in FCFA, payable on Chariow.",
+    services: "Web design, SaaS and maintenance in Abidjan",
+    servicesDesc: "Business websites, online stores, custom apps, SaaS and web maintenance in Abidjan. Explore the RORO DEV services through real projects.",
   },
   nav: { home: "Home", services: "Services", work: "Work", about: "About", experience: "Experience", skills: "Skills", contact: "Contact" },
   ui: {

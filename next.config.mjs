@@ -13,7 +13,7 @@ const nextConfig = {
   async rewrites() {
     // Keep existing public French URLs (including the portfolio QR code).
     // Leave /en, API routes, static files and unknown URLs untouched.
-    const frenchPages = ["/", "/about", "/contact", "/experience", "/projects/:slug*", "/services", "/skills"];
+    const frenchPages = ["/", "/about", "/contact", "/experience", "/projects/:slug*", "/services/:slug*", "/skills"];
     return frenchPages.map((source) => ({
       source,
       destination: source === "/" ? "/fr" : `/fr${source}`,

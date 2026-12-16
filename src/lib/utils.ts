@@ -5,4 +5,4 @@ export function cn(...classes: (string | false | null | undefined)[]) {
 /** Courbe d'accélération par défaut — source unique dans lib/motion. */
 export { EASE } from "./motion";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://rorodev.mhtechconsulting.com").replace(/\/+$/, "");
