@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Contact } from "@/components/sections/Contact";
+import { ContactChapter } from "@/components/home/ContactChapter";
 import { dictionaries } from "@/i18n/dictionary";
 import { pageMetadata, resolveLocale } from "@/lib/metadata";
 
@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
 
 export default function ContactPage() {
   return (
-    <div className="pt-16">
-      <Contact headingAs="h1" />
+    <div className="pt-[var(--head-h)]">
+      <ContactChapter headingAs="h1" />
     </div>
   );
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 
 /** Le mockup s'agrandit et se redresse en entrant dans l'écran. */
 export function ScaleOnScroll({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.88, 1]);
   const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 14, 0]);

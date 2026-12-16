@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { DUR, EASE_OUT } from "@/lib/motion";
 
 /** Passe à true après le premier rendu client : seules les navigations suivantes sont animées. */
@@ -14,7 +15,7 @@ let hydrated = false;
  * avant l'hydratation (LCP, réseaux lents, JS indisponible).
  */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const animate = hydrated && !reduce;
 
   useEffect(() => {

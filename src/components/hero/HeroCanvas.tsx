@@ -1,5 +1,7 @@
 "use client";
 
+import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+
 import { useEffect, useRef } from "react";
 
 type Particle = { x: number; y: number; vx: number; vy: number; r: number };
@@ -20,7 +22,7 @@ export function HeroCanvas() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = shouldReducePortfolioMotion();
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0;
     let h = 0;

@@ -1,5 +1,7 @@
 "use client";
 
+import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
@@ -28,7 +30,7 @@ export function MagneticButton({
   useEffect(() => {
     const el = ref.current;
     if (!el || !window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (shouldReducePortfolioMotion()) return;
 
     const xTo = gsap.quickTo(el, "x", { duration: 0.8, ease: "elastic.out(1, 0.4)" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.8, ease: "elastic.out(1, 0.4)" });

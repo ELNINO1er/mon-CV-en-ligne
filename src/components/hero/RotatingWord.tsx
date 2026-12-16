@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { EASE } from "@/lib/utils";
 
 export function RotatingWord({ words, interval = 2600 }: { words: string[]; interval?: number }) {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
 
   useEffect(() => {
     if (reduce) return;

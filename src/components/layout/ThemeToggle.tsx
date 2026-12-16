@@ -1,5 +1,7 @@
 "use client";
 
+import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+
 import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
@@ -30,7 +32,7 @@ export function ThemeToggle() {
       } catch {}
     };
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = shouldReducePortfolioMotion();
     if (!document.startViewTransition || reduce) return apply();
 
     const x = e.clientX || window.innerWidth - 40;

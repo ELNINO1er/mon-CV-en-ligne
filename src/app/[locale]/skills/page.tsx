@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Skills } from "@/components/sections/Skills";
-import { Contact } from "@/components/sections/Contact";
+import { ContactChapter } from "@/components/home/ContactChapter";
 import { dictionaries } from "@/i18n/dictionary";
 import { pageMetadata, resolveLocale } from "@/lib/metadata";
 
@@ -14,7 +14,7 @@ export default function SkillsPage() {
   return (
     <div className="pt-16">
       <Skills headingAs="h1" />
-      <Contact />
+      <ContactChapter />
     </div>
   );
 }

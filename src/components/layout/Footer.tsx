@@ -1,84 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { navItems, profile } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LocalTime } from "./LocalTime";
 import { BackToTop } from "./BackToTop";
 
+/** Pied de page clair : trois colonnes en capitales condensées, comme la référence. */
 export function Footer() {
-  const { t, tr, href } = useI18n();
-  const socials = [
-    { label: t.contact.channels.linkedin, href: profile.linkedin },
-    { label: t.contact.channels.github, href: profile.github },
-    { label: t.contact.channels.whatsapp, href: profile.whatsapp },
-    { label: t.contact.channels.email, href: `mailto:${profile.email}` },
+  const { t, tr, href, locale } = useI18n();
+  const fr = locale === "fr";
+  const cols = [
+    {
+      title: t.footer.navigate,
+      links: [
+        { label: t.nav.home, to: href("/") },
+        ...navItems.filter((i) => i.key !== "contact").map((i) => ({ label: t.nav[i.key], to: href(i.href) })),
+        { label: fr ? "Mon CV (PDF)" : "My CV (PDF)", to: "/docs/cv-romaric-bombade.pdf", file: true },
+      ],
+    },
+    {
+      title: "Contact",
+      links: [
+        { label: profile.email, to: `mailto:${profile.email}` },
+        { label: "WhatsApp", to: profile.whatsapp, ext: true },
+        { label: profile.phone, to: `tel:${profile.phone.replaceAll(" ", "")}` },
+        { label: tr(profile.location), to: href("/contact") },
+      ],
+    },
+    {
+      title: t.footer.connect,
+      links: [
+        { label: "LinkedIn", to: profile.linkedin, ext: true },
+        { label: "GitHub", to: profile.github, ext: true },
+      ],
+    },
   ];
 
   return (
-    <footer className="relative overflow-hidden pt-20">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-brand opacity-60" />
-
-      <div className="container-x relative grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <Link href={href("/")} aria-label={`RoroDev — ${t.nav.home}`} className="mb-6 inline-flex items-center gap-3 rounded-xl">
-            <Image src="/brand/rorodev.png" alt="" width={52} height={52} className="rounded-xl" />
-            <span className="text-lg font-semibold tracking-tight">RoroDev</span>
-          </Link>
-          <p className="max-w-sm text-2xl font-medium leading-snug tracking-tight">
-            {t.footer.tagline} <span className="text-gradient pr-[0.1em] font-serif italic">{t.footer.taglineEm}</span>
+    <footer className="relative bg-bg px-[clamp(1.25rem,4vw,2.5rem)] pb-8 pt-20 md:pt-28">
+      <div className="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-4xl uppercase leading-none">
+            Roro<span className="text-muted">Dev</span>
           </p>
-          <p className="label-mono mt-6">{t.footer.built}</p>
+          <p className="mt-4 max-w-[28ch] text-sm text-muted">{t.footer.built}</p>
+          <p className="mt-6 text-xs text-muted">
+            <LocalTime /> · {tr(profile.location)}
+          </p>
         </div>
-        <div className="md:col-span-2 md:col-start-7">
-          <p className="label-mono mb-4">{t.footer.navigate}</p>
-          <ul className="space-y-2 text-sm">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link href={href(item.href)} className="link-underline inline-block text-muted transition-colors hover:text-fg">
-                  {t.nav[item.key]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:col-span-2">
-          <p className="label-mono mb-4">{t.footer.connect}</p>
-          <ul className="space-y-2 text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  className="link-underline inline-block text-muted transition-colors hover:text-fg"
-                  {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:col-span-2">
-          <p className="label-mono mb-4">{t.footer.time}</p>
-          <LocalTime />
-          <p className="mt-1 text-sm text-muted">{tr(profile.location)}</p>
-        </div>
+        {cols.map((col) => (
+          <div key={col.title}>
+            <h2 className="font-display text-2xl uppercase leading-none">{col.title}</h2>
+            <ul className="mt-5 space-y-1.5 text-[0.8rem] text-muted">
+              {col.links.map((link) => (
+                <li key={link.label + link.to}>
+                  {link.to.startsWith("/") && !("file" in link && link.file) ? (
+                    <Link href={link.to} className="inline-flex min-h-8 items-center transition-colors hover:text-fg">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.to}
+                      className="inline-flex min-h-8 items-center transition-colors hover:text-fg"
+                      {...("ext" in link && link.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-
-      <div className="container-x relative mt-16 flex items-center justify-between border-t border-line py-6 text-xs text-dim">
+      <div className="mx-auto mt-20 flex max-w-[1320px] items-center justify-between border-t border-line pt-6 text-xs text-dim">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
         <BackToTop label={t.footer.top} />
       </div>
-
-      <p
-        aria-hidden
-        className="text-stroke pointer-events-none select-none whitespace-nowrap text-center text-[19.5vw] font-semibold leading-[0.75] tracking-[-0.06em]"
-      >
-        BOMBADE
-      </p>
     </footer>
   );
 }

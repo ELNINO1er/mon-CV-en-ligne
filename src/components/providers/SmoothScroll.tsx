@@ -1,5 +1,7 @@
 "use client";
 
+import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
@@ -15,7 +17,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (shouldReducePortfolioMotion()) return;
 
     lenis = new Lenis({ lerp: 0.1, anchors: { offset: -80 } });
     lenis.on("scroll", ScrollTrigger.update);

@@ -291,12 +291,130 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-portfolio-animations="on"]) *,
+  :root:not([data-portfolio-animations="on"]) *::before,
+  :root:not([data-portfolio-animations="on"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ───────────── Direction « Éditorial pierre » (refonte) ─────────────
+   Palette claire gris pierre + chapitres noirs. Elle remplace les deux anciens thèmes :
+   les composants hérités (À propos, Expérience, Compétences, Services) s'y adaptent via les tokens. */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --bg: #d6d7d1;
+  --surface: #e1e2dc;
+  --elevated: #cbcdc6;
+  --line: rgb(24 24 22 / 0.12);
+  --line-strong: rgb(24 24 22 / 0.24);
+  --fg: #1c1c1a;
+  --muted: #585954;
+  --dim: #6d6e68;
+  --brand: #1c1c1a;
+  --violet: #585954;
+  --cyan: #4b5b55;
+  --emerald: #4a5f4d;
+  --amber: #7d6437;
+  --rose: #a8857c;
+  --coral: #8a5a49;
+  --stroke: rgb(24 24 22 / 0.28);
+  --glow: 0.1;
+  --on-accent: #f2f2ee;
+  --canvas-dot: 28, 28, 26;
+  --canvas-line: 28, 28, 26;
+  --canvas-grid: 28, 28, 26;
+  --ink: #252525;
+  --ink-fg: #f2f2ee;
+  --ink-muted: #a9aaa4;
+  --watermark: #cacbc5;
+  --head-h: 3.25rem;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-display: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-muted: var(--ink-muted);
+}
+
+@keyframes wm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.74) translateY(6%);
+  }
+}
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(9%) scale(1.04);
+    filter: blur(8px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.anim-wm {
+  animation: wm-in 1.9s var(--ease-out-expo) both;
+}
+.anim-portrait {
+  animation: portrait-in 1.5s 0.3s var(--ease-out-expo) both;
+}
+.anim-rise {
+  animation: rise 1s 0.15s var(--ease-out-expo) both;
+}
+.anim-rise-2 {
+  animation: rise 1s 0.45s var(--ease-out-expo) both;
+}
+.anim-rise-3 {
+  animation: rise 1s 0.75s var(--ease-out-expo) both;
+}
+
+/* Petites capitales de l'interface éditoriale */
+.ed-small {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.ed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.ed-link span[aria-hidden] {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.ed-link:hover span[aria-hidden],
+.ed-link:focus-visible span[aria-hidden] {
+  transform: translateX(4px);
+}
+.grain::after {
+  opacity: 0.025;
+}
+.stone-focus:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+/* Les pages secondaires (parcours, à propos, compétences) reprennent la même typographie de titre */
+main :is(h1, h2):not(.font-display) {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1.08;
 }

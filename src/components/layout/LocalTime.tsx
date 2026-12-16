@@ -18,8 +18,8 @@ export function LocalTime() {
   }, []);
 
   return (
-    <p className="font-mono text-sm tabular-nums">
+    <span className="font-mono tabular-nums">
       {time ?? "--:--"} <span className="text-dim">GMT</span>
-    </p>
+    </span>
   );
 }

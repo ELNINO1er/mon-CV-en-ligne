@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { HeroCanvas } from "./HeroCanvas";
 import { RotatingWord } from "./RotatingWord";
 import { SplitText } from "@/components/ui/SplitText";
@@ -12,7 +13,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 export function Hero() {
   const { t, tr, href } = useI18n();
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "28%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);

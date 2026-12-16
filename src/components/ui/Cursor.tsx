@@ -1,5 +1,7 @@
 "use client";
 
+import { shouldReducePortfolioMotion } from "@/lib/portfolio-motion";
+
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { cn } from "@/lib/utils";
@@ -15,7 +17,7 @@ export function Cursor() {
   useEffect(() => {
     const ok =
       window.matchMedia("(pointer: fine)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      !shouldReducePortfolioMotion();
     if (!ok || !ref.current) return;
     setEnabled(true);
 

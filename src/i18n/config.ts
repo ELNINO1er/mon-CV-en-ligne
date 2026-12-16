@@ -12,5 +12,8 @@ export const isLocale = (v: string): v is Locale => (locales as readonly string[
 export const localePath = (locale: Locale, path: string) =>
   locale === defaultLocale ? path : `/${locale}${path === "/" ? "" : path}`;
 
-export const stripLocale = (pathname: string) =>
-  pathname === "/en" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
+/**
+ * Retire le préfixe de langue. Le serveur voit aussi `/fr/…` à cause de la réécriture interne
+ * des pages françaises : sans ce cas, le lien « EN » pointait vers `/en/fr`.
+ */
+export const stripLocale = (pathname: string) => pathname.replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";

@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { cn, EASE } from "@/lib/utils";
 
 type Props = {
@@ -16,7 +17,7 @@ type Props = {
 };
 
 export function SplitText({ text, as: Tag = "h2", className, delay = 0, stagger = 0.05, inView = true }: Props) {
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const words = text.split(" ");
   const plain = text.replaceAll("*", "");
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProjectsGrid } from "@/components/project/ProjectsGrid";
+import { ProjectsInventory } from "@/components/project/ProjectsInventory";
 import { dictionaries } from "@/i18n/dictionary";
 import { pageMetadata, resolveLocale } from "@/lib/metadata";
 
@@ -16,7 +16,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
   return (
     <>
       <PageHeader label={t.label} title={t.title} description={t.description} />
-      <ProjectsGrid />
+      <ProjectsInventory />
     </>
   );
 }

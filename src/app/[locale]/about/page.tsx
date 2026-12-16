@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
-import { Contact } from "@/components/sections/Contact";
+import { ContactChapter } from "@/components/home/ContactChapter";
 import { dictionaries } from "@/i18n/dictionary";
 import { pageMetadata, resolveLocale } from "@/lib/metadata";
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
       <About full headingAs="h1" />
       <Experience />
       <Skills />
-      <Contact />
+      <ContactChapter />
     </div>
   );
 }

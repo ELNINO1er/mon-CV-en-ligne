@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Anton, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "../globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { Cursor } from "@/components/ui/Cursor";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { I18nProvider } from "@/i18n/I18nProvider";
@@ -15,6 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/utils";
 
+const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400", display: "swap" });
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const instrument = Instrument_Serif({
@@ -47,13 +47,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07080a" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#d6d7d1" },
+    { media: "(prefers-color-scheme: light)", color: "#d6d7d1" },
   ],
 };
 
 /** Appliqué avant le premier rendu pour éviter le flash de thème */
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+
+// Choix explicite, limité au portfolio et à cet onglet. Par défaut, suivre le système.
+const motionScript = `(function(){try{var mode=new URLSearchParams(location.search).get("animations");if(mode==="on"){sessionStorage.setItem("rorodev-animations","on")}else if(mode==="system"){sessionStorage.removeItem("rorodev-animations")}if(mode==="on"||(mode!=="system"&&sessionStorage.getItem("rorodev-animations")==="on"))document.documentElement.dataset.portfolioAnimations="on"}catch{if(new URLSearchParams(location.search).get("animations")==="on")document.documentElement.dataset.portfolioAnimations="on"}})()`;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -78,10 +81,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}
+      className={`${anton.variable} ${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        <noscript>
+          <style>{`main [style*="opacity:0"],main [style*="clip-path"]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
+        </noscript>
       </head>
       <body className="grain min-h-screen overflow-x-clip">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -99,7 +106,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <main id="main">{children}</main>
             <Footer />
           </SmoothScroll>
-          <Cursor />
         </I18nProvider>
       </body>
     </html>

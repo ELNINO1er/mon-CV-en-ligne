@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { skills } from "@/data/career";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -30,7 +31,7 @@ export function Skills({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const { t, tr } = useI18n();
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
 
   useEffect(() => {
     if (!auto || reduce) return;

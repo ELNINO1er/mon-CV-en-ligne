@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, Globe } from "lucide-react";
 import { getProject, nextProject, projectIndex, projects } from "@/data/projects";
 import { SplitText } from "@/components/ui/SplitText";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { ProductMockup } from "@/components/project/ProductMockup";
+import { getShots, neededShot, originLabel, originOf } from "@/data/showcase";
 import { WorkflowDiagram } from "@/components/project/WorkflowDiagram";
-import { ScaleOnScroll } from "@/components/project/ScaleOnScroll";
 import { StatusBadge } from "@/components/project/StatusBadge";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -32,7 +32,7 @@ function Block({ index, label, children }: { index: string; label: string; child
     <section className="grid gap-8 border-t border-line py-16 md:grid-cols-[14rem_1fr] md:py-24">
       <Reveal blur={false} y={12} className="self-start md:sticky md:top-28">
         <p className="label-mono flex items-center gap-3">
-          <span style={{ color: "var(--accent)" }}>{index}</span>
+          <span className="text-fg">{index}</span>
           {label}
         </p>
       </Reveal>
@@ -50,6 +50,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   const ui = dictionaries[locale].ui;
   const next = nextProject(p.slug);
   const tr = (v: { fr: string; en: string }) => v[locale];
+  const shots = getShots(p.slug);
 
   let n = 0;
   const idx = () => String(++n).padStart(2, "0");
@@ -64,7 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   return (
     <article style={{ "--accent": p.accent } as React.CSSProperties}>
       {/* Hero projet */}
-      <header className="relative overflow-hidden pb-12 pt-36 md:pt-44">
+      <header className="relative overflow-hidden pb-8 pt-24 md:pt-32">
 
         <div className="container-x relative">
           <Reveal blur={false} y={10}>
@@ -73,20 +74,15 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               {t.all}
             </Link>
             <p className="label-mono flex items-center gap-3">
-              <span style={{ color: p.accent }}>{projectIndex(p.slug)}</span>
+              <span className="text-fg">{projectIndex(p.slug)}</span>
               <span className="h-px w-8 bg-line-strong" />
               {tr(p.category)}
             </p>
           </Reveal>
-          <SplitText
-            as="h1"
-            inView={false}
-            delay={0.1}
-            text={p.name}
-            className="mt-6 text-[clamp(3.25rem,11vw,10rem)] font-semibold leading-[0.88] tracking-[-0.06em]"
-          />
-          <Reveal delay={0.35}>
+          <h1 className="mt-6 break-words font-display text-[clamp(3.2rem,10vw,8.5rem)] uppercase leading-[0.92] tracking-[0.005em]">{p.name}</h1>
+          <div>
             <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted md:text-2xl">{tr(p.tagline)}</p>
+            <p className="ed-small mt-5 text-fg/70">{tr(originLabel[originOf(p)])}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <StatusBadge project={p} />
               {p.url && (
@@ -98,10 +94,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 </MagneticButton>
               )}
             </div>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.5}>
-            <dl className="mt-14 flex flex-wrap gap-px overflow-hidden rounded-2xl border border-line bg-line">
+            <dl className="mt-14 flex flex-wrap gap-px overflow-hidden  border border-line bg-line">
               {meta.map(([k, v]) => (
                 <div key={k} className="min-w-[45%] flex-1 bg-bg p-5 md:min-w-0">
                   <dt className="label-mono">{k}</dt>
@@ -123,27 +119,11 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         </div>
       </header>
 
-      {/* Mockup */}
-      <div className="container-x">
-        <ScaleOnScroll className="mx-auto max-w-5xl py-8">
-          <ProductMockup project={p} />
-        </ScaleOnScroll>
-        <p className="label-mono mt-2 text-center text-dim">{t.concept}</p>
-      </div>
-
-      <div className="container-x mt-20">
+      <div className="container-x mt-10">
         <Block index={idx()} label={t.overview}>
           <Reveal>
             <p className="max-w-3xl text-2xl font-medium leading-snug tracking-[-0.02em] md:text-3xl">{tr(p.summary)}</p>
           </Reveal>
-          {p.note && (
-            <Reveal delay={0.1}>
-              <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-line-strong px-4 py-2 text-sm text-muted">
-                <span className="h-1.5 w-1.5 shrink-0 animate-blink rounded-full" style={{ background: p.accent }} />
-                {tr(p.note)}
-              </p>
-            </Reveal>
-          )}
         </Block>
 
         {(p.problem || p.solution) && (
@@ -151,7 +131,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <div className="grid gap-4 md:grid-cols-2">
               {p.problem && (
                 <Reveal>
-                  <div className="h-full rounded-2xl border border-line bg-surface p-7">
+                  <div className="h-full  border border-line bg-surface p-7">
                     <p className="label-mono">{t.problem}</p>
                     <p className="mt-5 text-lg leading-relaxed text-fg/90">{tr(p.problem)}</p>
                   </div>
@@ -159,9 +139,9 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               )}
               {p.solution && (
                 <Reveal delay={0.1}>
-                  <div className="relative h-full overflow-hidden rounded-2xl border border-line-strong bg-surface p-7">
+                  <div className="relative h-full overflow-hidden  border border-line-strong bg-surface p-7">
 
-                    <p className="label-mono relative" style={{ color: p.accent }}>
+                    <p className="label-mono relative">
                       {t.solution}
                     </p>
                     <p className="relative mt-5 text-lg leading-relaxed">{tr(p.solution)}</p>
@@ -171,6 +151,34 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </div>
           </Block>
         )}
+
+        <Block index={idx()} label={locale === "fr" ? "Preuve visuelle" : "Visual proof"}>
+          {shots.length > 0 ? (
+            <div className="grid max-w-4xl grid-cols-2 items-start gap-x-4 gap-y-10 md:grid-cols-6 md:gap-x-6">
+              {[...shots.filter((s) => !s.phone), ...shots.filter((s) => s.phone)].map((shot) => (
+                <figure key={shot.src} className={shot.phone ? "md:col-span-2" : "col-span-2 md:col-span-6"}>
+                  <Image
+                    src={shot.src}
+                    alt={tr(shot.alt)}
+                    width={shot.width}
+                    height={shot.height}
+                    sizes={shot.phone ? "(min-width: 768px) 290px, 50vw" : "(min-width: 1024px) 896px, 100vw"}
+                    className="h-auto w-full bg-elevated"
+                  />
+                  <figcaption className="mt-3 text-sm leading-snug text-muted">
+                    {tr(shot.caption)}
+                    {shot.demo && <span className="text-dim">{locale === "fr" ? " (démo, données fictives)" : " (demo, fictional data)"}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <p className="max-w-xl text-base leading-relaxed text-muted">
+              {locale === "fr" ? "Aucune capture publiable pour l’instant." : "No publishable screenshot yet."}
+              {neededShot[p.slug] && ` ${locale === "fr" ? "Visuel attendu :" : "Expected visual:"} ${tr(neededShot[p.slug])}.`}
+            </p>
+          )}
+        </Block>
 
         {p.workflow && (
           <Block index={idx()} label={tr(p.workflow.label)}>
@@ -186,6 +194,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               </StaggerItem>
             ))}
           </Stagger>
+        </Block>
+
+        <Block index={idx()} label={locale === "fr" ? "État réel" : "Actual status"}>
+          <div className="flex flex-wrap items-center gap-4">
+            <StatusBadge project={p} />
+            <span className="ed-small text-fg/70">{tr(originLabel[originOf(p)])}</span>
+          </div>
+          {p.note && <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">{tr(p.note)}</p>}
         </Block>
 
         {(p.stack || p.integrations) && (
@@ -245,7 +261,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                     {g.items.map((f) => (
                       <StaggerItem key={f.en}>
                         <div className="flex items-center gap-3 border-b border-line py-3.5 text-base">
-                          <Check className="h-4 w-4 shrink-0" style={{ color: p.accent }} />
+                          <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                           {tr(f)}
                         </div>
                       </StaggerItem>
@@ -281,10 +297,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <p className="label-mono">
               {t.next} — {projectIndex(next.slug)}
             </p>
-            <p className="mt-4 text-[clamp(2.75rem,9vw,8.5rem)] font-semibold leading-[0.9] tracking-[-0.06em] transition-transform duration-700 ease-out-expo group-hover:translate-x-4">
+            <p className="mt-4 font-display text-[clamp(2.9rem,9vw,8.5rem)] uppercase leading-[0.92] transition-transform duration-700 ease-out-expo group-hover:translate-x-4">
               {next.name}
             </p>
-            <p className="mt-4" style={{ color: next.accent }}>
+            <p className="mt-4 text-muted">
               {tr(next.category)}
             </p>
           </div>

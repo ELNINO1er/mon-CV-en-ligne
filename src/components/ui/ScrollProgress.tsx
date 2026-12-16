@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { SPRING_SOFT } from "@/lib/motion";
 
 /**
@@ -8,7 +9,7 @@ import { SPRING_SOFT } from "@/lib/motion";
  * Évoque un « signal » parcourant l'infrastructure. Désactivé en reduced-motion.
  */
 export function ScrollProgress() {
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, SPRING_SOFT);
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Experience } from "@/components/sections/Experience";
-import { Contact } from "@/components/sections/Contact";
+import { ContactChapter } from "@/components/home/ContactChapter";
 import { dictionaries } from "@/i18n/dictionary";
 import { pageMetadata, resolveLocale } from "@/lib/metadata";
 
@@ -14,7 +14,7 @@ export default function ExperiencePage() {
   return (
     <div className="pt-16">
       <Experience headingAs="h1" />
-      <Contact />
+      <ContactChapter />
     </div>
   );
 }

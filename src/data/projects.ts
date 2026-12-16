@@ -1,7 +1,7 @@
 import { l, type L } from "@/i18n/config";
 
 export type MockupKind = "dashboard" | "restaurant" | "wedding" | "site" | "store" | "news" | "blueprint";
-export type Status = "completed" | "inDevelopment" | "optimization" | "active" | "live";
+export type Status = "completed" | "inDevelopment" | "optimization" | "active" | "live" | "demo" | "proposal" | "landing";
 export type Tag = "clientProject" | "professionalProject" | "localInstall";
 export type Kind = "saas" | "ecommerce" | "platform" | "web";
 
@@ -43,6 +43,82 @@ const ROLE = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "catalogue-ci",
+    name: "CatalogueCI",
+    kind: "ecommerce",
+    category: l("Projet personnel · Commerce local", "Personal project · Local commerce"),
+    tagline: l("Du choix de l’article à la commande WhatsApp, sans perdre le fil.", "From product selection to WhatsApp, without losing the order."),
+    summary: l(
+      "Un catalogue mobile pour les boutiques qui vendent sur les réseaux sociaux. Le client choisit ses articles et leurs variantes. La commande est enregistrée dans CatalogueCI avant d’ouvrir WhatsApp avec un récapitulatif.",
+      "A mobile catalogue for shops that sell on social networks. The shopper selects products and variants. CatalogueCI saves the order before opening WhatsApp with a summary."
+    ),
+    accent: "#F5A524",
+    mockup: "store",
+    mockupItems: ["Catalogue", "Variantes", "Panier", "Commandes"],
+    status: "live",
+    url: "https://catalogue-ci.mhtechconsulting.com/",
+    problem: l("Les prix, les tailles et la confirmation de commande se retrouvent dans plusieurs messages.", "Prices, sizes and order confirmations get scattered across several messages."),
+    solution: l("Un lien pour présenter les produits, un panier pour préciser le choix, puis une commande enregistrée avant la reprise sur WhatsApp.", "A link displays products, a cart captures the selection, and the order is saved before the conversation moves to WhatsApp."),
+    workflow: {
+      label: l("Du catalogue au suivi", "From discovery to fulfilment"),
+      steps: [l("Ouvrir le catalogue", "Open the catalogue"), l("Choisir une variante", "Choose a variant"), l("Créer la commande", "Create the order"), l("Continuer sur WhatsApp", "Continue on WhatsApp")],
+    },
+    role: [ROLE.product, ROLE.fullstack, l("Déploiement et maintenance", "Deployment and maintenance")],
+    stack: ["React", "Node.js", "Express", "MySQL", "SQLite"],
+    features: [
+      { label: l("Côté client", "Shopper"), items: [l("Catalogue mobile", "Mobile catalogue"), l("Variantes et panier", "Variants and cart"), l("Récapitulatif WhatsApp", "WhatsApp summary")] },
+      { label: l("Côté boutique", "Merchant"), items: [l("Gestion des articles", "Product management"), l("Tableau de bord des commandes", "Order dashboard")] },
+    ],
+    value: l("La boutique peut retrouver la commande même si le client n’envoie pas le message WhatsApp.", "The merchant can find the order even if the shopper does not send the WhatsApp message."),
+  },
+  {
+    slug: "asbine",
+    name: "Asbine",
+    kind: "saas",
+    category: l("Projet personnel · Chat web", "Personal project · Web chat"),
+    tagline: l("Un chat sur le site, avec reprise par l’équipe.", "Website chat with a human handoff."),
+    summary: l("Un chat web configurable par entreprise. Il utilise les réponses validées, transmet les questions qui demandent une personne et garde l’historique dans le même fil.", "A configurable chat for businesses. It uses approved answers, routes questions that require a person, and keeps the history in the same thread."),
+    accent: "#527D6A",
+    mockup: "dashboard",
+    mockupItems: ["Conversations", "Équipe", "Réponses", "Historique"],
+    status: "inDevelopment",
+    note: l("Prototype testé en local. L’envoi réel d’e-mails et le déploiement HTTPS restent à valider pour un pilote client.", "Locally tested prototype. Real email delivery and an HTTPS deployment still need validation before a customer pilot."),
+    problem: l("Quand une question sort des réponses prévues, le visiteur doit souvent se répéter en changeant de canal.", "When a question falls outside prepared answers, visitors often have to repeat themselves in another channel."),
+    solution: l("Le visiteur demande à parler à l’équipe, qui répond dans le même fil avec le contexte sous les yeux.", "Visitors can ask for the team, which replies in the same thread with the context in view."),
+    workflow: { label: l("Une même conversation", "One conversation"), steps: [l("Poser une question", "Ask a question"), l("Transférer à l’équipe", "Hand off to the team"), l("Répondre dans le chat", "Reply in the chat")] },
+    role: [ROLE.product, ROLE.fullstack, l("Tests de parcours", "End-to-end flow testing")],
+    stack: ["React", "TypeScript", "Node.js", "SQLite"],
+    features: [
+      { label: l("Visiteur", "Visitor"), items: [l("Réponses validées", "Approved answers"), l("Reprise par l’équipe", "Human handoff"), l("Lien de reprise privé", "Private conversation link")] },
+      { label: l("Entreprise", "Business"), items: [l("Assistant renommable", "Custom assistant name"), l("Boîte de conversations", "Conversation inbox")] },
+    ],
+    value: l("Conserver le contexte quand une personne prend le relais, sans obliger le visiteur à recommencer.", "Keep the context when a person takes over, without making visitors start again."),
+  },
+  {
+    slug: "festion-resto",
+    name: "Festion Resto",
+    kind: "saas",
+    category: l("Projet personnel RORO DEV · Restauration", "RORO DEV personal project · Restaurants"),
+    tagline: l("Un menu et un parcours de commande pour chaque restaurant.", "A menu and ordering flow for each restaurant."),
+    summary: l("Une plateforme de démonstration avec trois espaces : le client consulte le menu et prépare sa commande, le gérant suit les commandes et met à jour le menu, et le studio RORO DEV configure chaque restaurant.", "A demo platform with three areas: customers browse the menu and prepare orders, managers follow orders and update menus, and RORO DEV configures each restaurant in a studio."),
+    accent: "#E89245",
+    mockup: "restaurant",
+    mockupItems: ["Menu", "Commandes", "Studio"],
+    status: "live",
+    url: "https://mhtechconsultingroro.net/",
+    note: l("Démonstration en ligne sur Hostinger. Le lien ouvre le parcours client, distinct du projet QR Resto.", "Online demo hosted on Hostinger. The link opens the customer flow, separate from the QR Resto project."),
+    problem: l("Un menu numérique seul ne permet pas au gérant de mettre ses produits à jour et de suivre ses commandes au même endroit.", "A digital menu alone does not let managers update their products and track orders in one place."),
+    solution: l("Un parcours public de commande par restaurant et un espace de gestion séparé pour le gérant.", "A public ordering flow for each restaurant, with a separate management area."),
+    workflow: { label: l("Parcours de démonstration", "Demo flow"), steps: [l("Ouvrir le menu", "Open the menu"), l("Choisir ses plats", "Select dishes"), l("Voir sa commande", "Review the order")] },
+    role: [ROLE.product, ROLE.fullstack, l("Déploiement sur Hostinger", "Hostinger deployment")],
+    stack: ["PHP", "MySQL", "JavaScript"],
+    features: [
+      { label: l("Client"), items: [l("Menu et panier", "Menu and cart"), l("Lien ou QR de table", "Link or table QR")] },
+      { label: l("Gérant et studio", "Manager and studio"), items: [l("Suivi des commandes", "Order tracking"), l("Gestion du menu", "Menu management"), l("Configuration des restaurants", "Restaurant configuration")] },
+    ],
+    value: l("Le restaurant peut présenter son menu et organiser ses commandes sans mélanger les espaces client et gestion.", "Restaurants can present menus and manage orders without mixing customer and management areas."),
+  },
   {
     slug: "qr-resto",
     name: "QR Resto",
@@ -116,10 +192,10 @@ export const projects: Project[] = [
     ),
   },
   {
-    slug: "koraflow",
-    name: "KoraFlow",
+    slug: "alymero",
+    name: "Alymero",
     kind: "saas",
-    category: l("SaaS de gestion d'entreprise · CRM", "Business Management SaaS · CRM"),
+    category: l("Projet personnel · CRM et suivi commercial", "Personal project · CRM and sales management"),
     tagline: l("Tout le cycle commercial et opérationnel d'une entreprise, sur une seule plateforme.", "The entire commercial and operational cycle of a company, in one platform."),
     summary: l(
       "Une plateforme multi-tenant qui centralise tout, du premier prospect à la dernière facture : CRM, rendez-vous, devis, contrats, paiements, projets et documents.",
@@ -149,8 +225,9 @@ export const projects: Project[] = [
       "Une plateforme unique couvrant tout le cycle, bâtie sur une architecture multi-tenant pour que plusieurs entreprises l'utilisent avec des données isolées.",
       "A single platform covering the full cycle, built on a multi-tenant architecture so several companies can use it with isolated data."
     ),
+    note: l("Alymero, anciennement KoraFlow, peut s’installer sur mobile comme application web.", "Alymero, formerly KoraFlow, can be installed on mobile as a web app."),
     role: [ROLE.product, ROLE.fullstack, ROLE.multitenant],
-    stack: ["Next.js", "React", "TypeScript", "Node.js", "MySQL"],
+    stack: ["Next.js", "React", "TypeScript", "Prisma", "MySQL"],
     architecture: [
       { title: l("Multi-tenant"), text: l("Plusieurs entreprises partagent la plateforme avec isolation des données.", "Several companies share the platform with isolated data.") },
       { title: l("Rôles & permissions", "Roles & permissions"), text: l("Utilisateurs, rôles, permissions et journal d'audit.", "Users, roles, permissions and audit trail.") },
@@ -400,7 +477,7 @@ export const projects: Project[] = [
     slug: "success",
     name: "SUCCESS",
     kind: "platform",
-    category: l("Plateforme de gestion d'entreprise · ERP", "Enterprise Management Platform · ERP"),
+    category: l("Projet professionnel · OM Consulting Group", "Professional project · OM Consulting Group"),
     tagline: l("Les fonctions stratégiques d'une entreprise, centralisées.", "A company's strategic functions, centralised."),
     summary: l(
       "Plateforme professionnelle qui centralise plusieurs fonctions stratégiques d'une entreprise : finance, comptabilité, ressources humaines, gestion administrative, gestion de projets et autres processus métiers.",
@@ -411,10 +488,13 @@ export const projects: Project[] = [
     status: "active",
     tags: ["professionalProject"],
     note: l(
-      "Projet professionnel : aucune donnée ni capture confidentielle n'est publiée.",
-      "Professional project: no confidential data or screenshots are published."
+      "Projet de mon employeur. Aucun écran interne n’est montré ici.",
+      "Employer project. No internal screen is shown here."
     ),
-    role: [ROLE.fullstack, l("Interfaces professionnelles", "Professional interfaces"), l("Architecture d'application", "Application architecture")],
+    problem: l("Des interfaces de gestion doivent évoluer sans perturber les usages des équipes.", "Business management interfaces need to evolve without disrupting everyday use."),
+    solution: l("Au sein d’OM Consulting Group, j’ai fait évoluer les interfaces Angular de SUCCESS et corrigé des anomalies dans les parcours existants.", "At OM Consulting Group, I maintained and extended SUCCESS’s Angular interfaces and fixed issues in existing workflows."),
+    role: [l("Développement Angular chez OM Consulting Group", "Angular development at OM Consulting Group"), l("Évolutions et maintenance applicative", "Feature improvements and application maintenance")],
+    stack: ["Angular", "TypeScript"],
     features: [
       {
         label: l("Domaines", "Domains"),
@@ -429,6 +509,23 @@ export const projects: Project[] = [
       },
     ],
     value: l("Centraliser la gestion d'une entreprise dans une seule plateforme.", "Centralise a company's management in a single platform."),
+  },
+  {
+    slug: "delta",
+    name: "DELTA",
+    kind: "platform",
+    category: l("Projet professionnel · OM Consulting Group", "Professional project · OM Consulting Group"),
+    tagline: l("Évolution et maintenance d’une application de gestion financière.", "Feature development and maintenance for a financial management application."),
+    summary: l("DELTA est une application d’OM Consulting Group. J’y travaille sur les interfaces Angular, les évolutions fonctionnelles et la correction d’anomalies.", "DELTA is an OM Consulting Group application. I work on Angular interfaces, feature improvements and bug fixes."),
+    accent: "#6792C8",
+    mockup: "dashboard",
+    status: "active",
+    tags: ["professionalProject"],
+    note: l("Projet de mon employeur. Aucun écran interne n’est montré ici.", "Employer project. No internal screen is shown here."),
+    role: [l("Développement Angular chez OM Consulting Group", "Angular development at OM Consulting Group"), l("Maintenance et correction d’anomalies", "Maintenance and bug fixes")],
+    stack: ["Angular", "TypeScript"],
+    features: [{ label: l("Mes contributions", "My contributions"), items: [l("Évolutions fonctionnelles", "Feature improvements"), l("Maintenance des interfaces", "Interface maintenance"), l("Correction d’anomalies", "Bug fixing")] }],
+    value: l("Faire évoluer les parcours de gestion tout en maintenant les fonctionnalités existantes.", "Improve financial management workflows while maintaining existing features."),
   },
   {
     slug: "work",
@@ -545,14 +642,14 @@ export const projects: Project[] = [
     ),
     accent: "#3DD9F0",
     mockup: "site",
-    mockupItems: ["KoraFlow", "QR Resto", "Noces", "NOVA", "E-commerce", "Gym"],
+    mockupItems: ["Alymero", "QR Resto", "Noces", "NOVA", "E-commerce", "Gym"],
     status: "active",
     url: "https://mhtechconsulting.com",
     role: [ROLE.web, l("Co-fondateur", "Co-founder")],
     architecture: [
       {
         title: l("Hub produits", "Product hub"),
-        text: l("Porte d'entrée vers KoraFlow, QR Resto, Noces, NOVA, E-commerce et Gym Management.", "Gateway to KoraFlow, QR Resto, Noces, NOVA, E-commerce and Gym Management."),
+        text: l("Porte d'entrée vers Alymero, QR Resto, Noces, NOVA, E-commerce et Gym Management.", "Gateway to Alymero, QR Resto, Noces, NOVA, E-commerce and Gym Management."),
       },
       {
         title: l("Services IT", "IT services"),
@@ -577,9 +674,241 @@ export const projects: Project[] = [
     ],
     value: l("Devenir le hub central des produits et services de l'entreprise.", "Become the central hub of the company's products and services."),
   },
+  {
+    slug: "la-route-des-vins",
+    name: "La Route des Vins",
+    kind: "web",
+    category: l("Mini-site · Restaurant, cave et bar à vins", "Mini-site · Restaurant, wine shop and bar"),
+    tagline: l("Une cave et un bar à vins d’Abidjan, présentés bouteille par bouteille.", "An Abidjan wine shop and bar, presented bottle by bottle."),
+    summary: l("Maquette de mini-site pour La Route des Vins, cave et bar à vins en Zone 4 : catalogue de bouteilles, domaines, carte, accords, réservation et accès.", "Mini-site mockup for La Route des Vins, a wine shop and bar in Zone 4: bottle catalogue, estates, menu, pairings, booking and directions."),
+    accent: "#7A1F33",
+    mockup: "site",
+    status: "demo",
+    url: "https://elnino1er.github.io/La-route-des-vins/",
+    note: l("Maquette de démonstration préparée par RORO DEV. Les bouteilles et les prix affichés sont des exemples.", "Demo mockup prepared by RORO DEV. The bottles and prices shown are examples."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Catalogue filtrable", "Filterable catalogue"),
+          l("Carte et accords", "Menu and pairings"),
+          l("Réservation", "Booking"),
+          l("Accès", "Directions"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "berakah-events",
+    name: "Berakah Events",
+    kind: "web",
+    category: l("Site vitrine · Événementiel", "Showcase site · Events"),
+    tagline: l("Une proposition de refonte pour un organisateur de réceptions.", "A redesign proposal for a reception organiser."),
+    summary: l("Proposition de refonte pour Berakah Events, location de mobilier et organisation de réceptions à Abidjan : prestations, ambiances, formules et demande de devis.", "Redesign proposal for Berakah Events, furniture hire and reception planning in Abidjan: services, moods, packages and quote request."),
+    accent: "#B98A4B",
+    mockup: "site",
+    status: "proposal",
+    note: l("Proposition de refonte préparée par RORO DEV : ce n’est pas un contrat client. Démo locale, non publiée. Les photos sont des illustrations.", "Redesign proposal prepared by RORO DEV: this is not a client contract. Local demo, not published. Photos are illustrations."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Prestations et ambiances", "Services and moods"),
+          l("Formules 50, 100 et 150 places", "50, 100 and 150-seat packages"),
+          l("Récapitulatif de devis à copier", "Copyable quote summary"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "polestar-3",
+    name: "Polestar 3",
+    kind: "ecommerce",
+    category: l("Démo e-commerce automobile", "Car e-commerce demo"),
+    tagline: l("Une page produit automobile racontée au défilement.", "A car product page told through scrolling."),
+    summary: l("Démonstration non officielle d’une page de vente automobile : couleurs et jantes qui changent au défilement, intérieur, sécurité, performances et fiche technique.", "Unofficial demo of a car sales page: colours and wheels that change on scroll, interior, safety, performance and specifications."),
+    accent: "#8A9099",
+    mockup: "store",
+    status: "demo",
+    note: l("Démo non officielle, sans lien avec la marque Polestar. Démo locale, non publiée. Photos et vidéos Pexels : les véhicules visibles sont des illustrations.", "Unofficial demo, not affiliated with the Polestar brand. Local demo, not published. Pexels photos and videos: the vehicles shown are illustrations."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Choix de la couleur et des jantes", "Colour and wheel selection"),
+          l("Séquences animées au défilement", "Scroll-driven sequences"),
+          l("Fiche technique", "Specifications"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vellara",
+    name: "Vellara Pharma",
+    kind: "platform",
+    category: l("Catalogue professionnel · Santé", "Professional catalogue · Healthcare"),
+    tagline: l("Un catalogue de médicaments pensé pour les professionnels de santé.", "A medicines catalogue designed for healthcare professionals."),
+    summary: l("Prototype de plateforme pour présenter et gérer des fiches de médicaments : recherche, filtres par catégorie et espace d’administration.", "Prototype platform to present and manage medicine records: search, category filters and an admin area."),
+    accent: "#7A0C12",
+    mockup: "dashboard",
+    status: "demo",
+    url: "https://vellara-flame.vercel.app/",
+    note: l("Prototype de démonstration : nom provisoire, produits fictifs, données du catalogue stockées dans le navigateur.", "Demo prototype: provisional name, fictional products, catalogue data stored in the browser."),
+    role: [ROLE.product, ROLE.fullstack],
+    stack: ["React", "TypeScript", "Tailwind CSS", "React Router", "Vite", "Vitest"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Recherche et filtres", "Search and filters"),
+          l("Fiches médicaments", "Medicine records"),
+          l("Espace d’administration", "Admin area"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "akwaba",
+    name: "Akwaba",
+    kind: "platform",
+    category: l("Maquette interactive · Réservation", "Interactive mockup · Booking"),
+    tagline: l("Trouver et réserver une résidence en Côte d’Ivoire.", "Find and book a residence in Côte d’Ivoire."),
+    summary: l("Maquette interactive d’une plateforme de réservation de résidences : destination, calendrier, voyageurs, résultats, fiche du logement et réservation.", "Interactive mockup of a residence booking platform: destination, calendar, guests, results, property page and booking."),
+    accent: "#3E6BF7",
+    mockup: "site",
+    status: "demo",
+    url: "https://elnino1er.github.io/Residences/",
+    note: l("Maquette UI/UX de démonstration : aucune réservation réelle n’est enregistrée.", "Demo UI/UX mockup: no real booking is recorded."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Recherche par destination", "Search by destination"),
+          l("Calendrier et voyageurs", "Calendar and guests"),
+          l("Fiche du logement", "Property page"),
+          l("Parcours de réservation", "Booking flow"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ivora",
+    name: "IVORA Immobilier",
+    kind: "web",
+    category: l("Site vitrine · Immobilier", "Showcase site · Real estate"),
+    tagline: l("Abidjan à vivre et à investir, en une page animée.", "Living and investing in Abidjan, in one animated page."),
+    summary: l("Site de démonstration consacré à l’immobilier à Abidjan : portefeuille de biens, carte interactive, vidéo au défilement et questions fréquentes.", "Demo site about real estate in Abidjan: property portfolio, interactive map, scroll-driven video and FAQ."),
+    accent: "#2F7CA8",
+    mockup: "site",
+    status: "demo",
+    url: "https://elnino1er.github.io/presentation-de-la-ville/",
+    note: l("Démonstration : la marque, les partenaires, les contacts et les prix sont fictifs.", "Demo: the brand, partners, contacts and prices are fictional."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis", "Leaflet"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Portefeuille de biens", "Property portfolio"),
+          l("Carte interactive", "Interactive map"),
+          l("Vidéo au défilement", "Scroll-driven video"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "volta",
+    name: "VOLTA",
+    kind: "web",
+    category: l("Site vitrine · Sport", "Showcase site · Sport"),
+    tagline: l("La page d’accueil d’un club de sport fictif à Abidjan.", "The home page of a fictional sports club in Abidjan."),
+    summary: l("Démonstration pour un club de force et de conditionnement : vidéo détourée, coachs, installations, planning des cours et tarifs.", "Demo for a strength and conditioning club: cut-out video, coaches, facilities, class schedule and pricing."),
+    accent: "#1D3FD1",
+    mockup: "site",
+    status: "demo",
+    url: "https://elnino1er.github.io/sport/",
+    note: l("Club fictif : les chiffres, les coachs et les tarifs affichés sont des exemples.", "Fictional club: the figures, coaches and prices shown are examples."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Vidéo détourée", "Cut-out video"),
+          l("Planning des cours", "Class schedule"),
+          l("Tarifs mensuels et annuels", "Monthly and yearly pricing"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "eburnea",
+    name: "Eburnéa",
+    kind: "web",
+    category: l("Site vitrine · Agence digitale", "Showcase site · Digital agency"),
+    tagline: l("Le site animé d’une agence digitale fictive.", "The animated website of a fictional digital agency."),
+    summary: l("Démonstration d’un site d’agence : réalisations en cartes inclinées, mosaïque de vidéos, carrousel horizontal piloté par le défilement.", "Demo of an agency website: tilted project cards, video mosaic and a scroll-driven horizontal carousel."),
+    accent: "#1F62E0",
+    mockup: "site",
+    status: "demo",
+    url: "https://elnino1er.github.io/Entreprise/",
+    note: l("Agence fictive : l’équipe, les récompenses et les réalisations affichées sont des exemples.", "Fictional agency: the team, awards and projects shown are examples."),
+    role: [ROLE.web],
+    stack: ["HTML", "CSS", "JavaScript"],
+    features: [
+      {
+        label: l("Fonctionnalités", "Features"),
+        items: [
+          l("Animations au défilement", "Scroll animations"),
+          l("Mosaïque de vidéos", "Video mosaic"),
+          l("Carrousel horizontal", "Horizontal carousel"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "briar",
+    name: "Briar",
+    kind: "web",
+    category: l("Page de présentation · Services sur le terrain", "Landing page · Field services"),
+    tagline: l("La page qui présente une application aux entreprises de services sur le terrain.", "The page that introduces an application to field service companies."),
+    summary: l(
+      "J’ai travaillé sur la page de présentation de Briar, une application destinée aux entreprises d’installation, de maintenance et de services sur le terrain. La page explique le projet, montre les métiers concernés et guide le visiteur jusqu’à la découverte de la solution.",
+      "I worked on the landing page for Briar, an application for installation, maintenance and field service companies. The page explains the project, shows the trades it is meant for and guides visitors towards the solution."
+    ),
+    accent: "#D6006C",
+    mockup: "site",
+    status: "landing",
+    note: l(
+      "Ma contribution présentée ici porte sur la page de présentation, pas sur l’application entière. Les visuels sont des arrêts sur image de ma vidéo publiée sur LinkedIn ; ils ne démontrent pas les fonctionnalités de l’application.",
+      "The contribution shown here covers the landing page, not the whole application. The visuals are stills from my video published on LinkedIn; they do not demonstrate the application’s features."
+    ),
+    role: [l("Design et intégration de la page de présentation", "Landing page design and build")],
+    features: [
+      {
+        label: l("Contenu de la page", "Page content"),
+        items: [
+          l("Entrée visuelle sur les équipes terrain", "Visual opening on field teams"),
+          l("Métiers concernés", "Trades covered"),
+          l("Avantages et usages envisagés", "Planned benefits and uses"),
+          l("Questions fréquentes", "Frequently asked questions"),
+          l("Appels à l’action", "Calls to action"),
+          l("Parcours animé", "Animated journey"),
+        ],
+      },
+    ],
+  },
 ];
 
-export const featuredSlugs = ["qr-resto", "koraflow", "success", "nova", "noces"];
+export const featuredSlugs = ["catalogue-ci", "alymero", "nova", "asbine"];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
@@ -596,4 +925,7 @@ export const statusColor: Record<Status, string> = {
   optimization: "var(--color-cyan)",
   active: "var(--color-brand)",
   live: "var(--color-emerald)",
+  demo: "var(--color-amber)",
+  proposal: "var(--color-cyan)",
+  landing: "var(--color-brand)",
 };

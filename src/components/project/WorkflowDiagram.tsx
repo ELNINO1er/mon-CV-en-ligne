@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePortfolioReducedMotion } from "@/lib/portfolio-motion";
 import { cn, EASE } from "@/lib/utils";
 
 /** Workflow produit animé : nœuds qui apparaissent en cascade, signal qui circule entre eux. */
@@ -16,7 +17,7 @@ export function WorkflowDiagram({
   size?: "sm" | "lg";
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePortfolioReducedMotion();
   const small = size === "sm";
 
   return (
